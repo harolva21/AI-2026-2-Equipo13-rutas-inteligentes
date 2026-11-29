@@ -1,0 +1,6 @@
+Origen,Destino,Distancia_base_km,Distancia_BFS_km,Nodos_BFS,Distancia_Astar_km,Nodos_Astar
+A1,G7,15.072,15.072,49,11.616,47
+A7,G1,14.496,14.496,49,11.616,49
+B2,F6,12.48,8.128,45,7.744,25
+G2,A6,13.824,12.128,48,9.824,34
+C1,E7,13.536,8.8,45,7.072,16
