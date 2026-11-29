@@ -48,6 +48,10 @@ small,.muted{color:var(--muted);line-height:1.5}
     </div>
     <p class="muted">Cada nodo representa una intersección. Cada conexión tiene un costo de distancia en kilómetros. El modo base sigue una ruta habitual fija pasando por el extremo superior derecho del mapa.</p>
   </section>
+  <section class="panel" id="batchPanel">
+    <h2 style="margin-top:0">Evaluación por cinco escenarios</h2>
+    <div id="batchResults" class="muted">Pulsa “Ejecutar 5 escenarios” para obtener el promedio de distancia, nodos expandidos y tiempo.</div>
+  </section>
   <div class="layout">
     <section class="panel">
       <h2 style="margin-top:0">Mapa de la red vial simulada</h2>
@@ -77,10 +81,6 @@ small,.muted{color:var(--muted);line-height:1.5}
       <tbody id="results"><tr><td colspan="5" class="muted">Aún no hay resultados.</td></tr></tbody>
     </table>
     <p class="muted">El tiempo se mide en el navegador y puede variar según el equipo. La distancia y los nodos expandidos son los indicadores principales para la comparación.</p>
-  </section>
-  <section class="panel">
-    <h2 style="margin-top:0">Evaluación por cinco escenarios</h2>
-    <div id="batchResults" class="muted">Pulsa “Ejecutar 5 escenarios” para obtener el promedio de distancia, nodos expandidos y tiempo.</div>
   </section>
   <section class="panel">
     <h2 style="margin-top:0">¿Qué hace cada método?</h2>
@@ -116,7 +116,22 @@ const o=document.getElementById("origin"),d=document.getElementById("destination
 for(let x=0;x<N;x++)for(let y=0;y<N;y++){const nm=nodeName([x,y]);o.add(new Option(nm,nm));d.add(new Option(nm,nm))}
 o.value="A1";d.value="G7";
 document.getElementById("run").onclick=()=>{const s=parseNode(o.value),g=parseNode(d.value);if(key(s)===key(g)){alert("El origen y el destino deben ser diferentes.");return}showResults(s,g,compare(s,g))};
-document.getElementById("batch").onclick=()=>{const sums={base:{d:0,n:0,t:0},bfs:{d:0,n:0,t:0},astar:{d:0,n:0,t:0}};scenarios.forEach(([s,g])=>{const r=compare(s,g);for(const k of Object.keys(sums)){sums[k].d+=routeCost(r[k].path);sums[k].n+=r[k].expanded;sums[k].t+=r[k].ms}});const rows=[["Base",sums.base],["BFS",sums.bfs],["A*",sums.astar]];document.getElementById("batchResults").innerHTML=`<table><thead><tr><th>Método</th><th>Distancia media (km)</th><th>Nodos medios</th><th>Tiempo medio (ms)</th></tr></thead><tbody>${rows.map(([n,v])=>`<tr><td><b>${n}</b></td><td>${(v.d/5).toFixed(2)}</td><td>${(v.n/5).toFixed(1)}</td><td>${(v.t/5).toFixed(4)}</td></tr>`).join("")}</tbody></table><p class="muted">Promedios de cinco pares de origen y destino predefinidos. Los tiempos dependen del navegador y del equipo.</p>`};
+document.getElementById("batch").addEventListener("click",()=>{
+  const target=document.getElementById("batchResults");
+  try {
+    const sums={base:{d:0,n:0,t:0},bfs:{d:0,n:0,t:0},astar:{d:0,n:0,t:0}};
+    scenarios.forEach(([s,g])=>{
+      const r=compare(s,g);
+      for(const k of Object.keys(sums)){sums[k].d+=routeCost(r[k].path);sums[k].n+=r[k].expanded;sums[k].t+=r[k].ms;}
+    });
+    const rows=[["Base",sums.base],["BFS",sums.bfs],["A*",sums.astar]];
+    target.innerHTML=`<p><strong>Prueba completada correctamente: 5 de 5 escenarios.</strong></p><table><thead><tr><th>Método</th><th>Distancia media (km)</th><th>Nodos medios</th><th>Tiempo medio (ms)</th></tr></thead><tbody>${rows.map(([n,v])=>`<tr><td><b>${n}</b></td><td>${(v.d/5).toFixed(2)}</td><td>${(v.n/5).toFixed(1)}</td><td>${(v.t/5).toFixed(4)}</td></tr>`).join("")}</tbody></table><p class="muted">Promedios de cinco pares de origen y destino predefinidos. Los tiempos dependen del navegador y del equipo.</p>`;
+    document.getElementById("batchPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  } catch(error) {
+    target.innerHTML=`<p><strong>No se pudieron completar las pruebas.</strong> Actualiza la página y vuelve a intentarlo. Detalle: ${String(error.message||error)}</p>`;
+    document.getElementById("batchPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+});
 document.getElementById("run").click();
 </script>
 </body></html>
