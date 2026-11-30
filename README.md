@@ -1,40 +1,43 @@
-# Rutas inteligentes de reparto: comparación de BFS y A* — Equipo 13
+Optimización de rutas de reparto con agentes de búsqueda y aprendizaje automático
+Curso: Agentes Inteligentes · Equipo: 13
+Integrante informado: Harol Renato Vargas Arenas
+Docente: Dr. José Alfredo Herrera Quispe · Semestre: 2026-2
 
-## Problema y quién lo sufre
-En un servicio pequeño de reparto, elegir una ruta de manera habitual o improvisada puede generar recorridos más largos. El problema afecta al repartidor y al negocio porque aumenta el tiempo de traslado y el consumo de recursos.
+Problema
+Un servicio de reparto necesita elegir recorridos entre un origen y un destino. Una ruta habitual no siempre minimiza la distancia y la ruta más corta tampoco necesariamente requiere menos tiempo. El prototipo compara métodos sobre una red vial sintética de 49 nodos y 168 conexiones dirigidas. Los datos son simulados; no representan calles ni tráfico real.
 
-## Objetivo
-Comparar una ruta fija (modo base), búsqueda en anchura (BFS) y búsqueda A* para determinar qué método encuentra recorridos de menor distancia en una red vial simulada.
+Métodos comparados
+Bloque 1: ruta fija (modo base), búsqueda en anchura (BFS) y A* con costos de distancia.
+Bloque 2: A* con costo fijo de referencia, A* con tiempos estimados por regresión lineal y A* con KNN.
+Entradas de los modelos: distancia del tramo, indicador de hora punta e indicador de zona central.
+Datos: 4,032 observaciones sintéticas; 2,688 para entrenamiento (días 1–4) y 1,344 para prueba (días 5–6). KNN inicia con k = 7.
+Resultados de referencia del experimento
+Evaluación	Método	Resultado
+Distancia media, 5 escenarios	Ruta fija	13.88 km
+Distancia media, 5 escenarios	BFS	11.72 km
+Distancia media, 5 escenarios	A*	9.57 km
+MAE de predicción	Costo fijo	1.2424 min
+MAE de predicción	Regresión lineal	0.4030 min
+MAE de predicción	KNN (k=7)	0.1487 min
+Tiempo medio de 20 rutas simuladas	A* costo fijo	37.357 min
+Tiempo medio de 20 rutas simuladas	A* + regresión lineal	36.503 min
+Tiempo medio de 20 rutas simuladas	A* + KNN	36.452 min
+Los resultados dependen de la red y de los datos sintéticos. Los tiempos de cómputo pueden variar según el navegador y el equipo.
 
-## Métodos comparados
-- **Base:** ruta fija que pasa por el nodo G1 antes de llegar al destino.
-- **BFS:** explora por niveles y encuentra el menor número de tramos; no optimiza el costo ponderado.
-- **A\*:** minimiza el costo acumulado más la heurística Manhattan. La heurística usa 0.8 km por tramo, el costo mínimo posible, por lo que es admisible.
+Cómo ejecutar
+Abrir index.html en un navegador moderno, o visitar la página publicada mediante GitHub Pages.
+En el bloque 1, seleccionar origen y destino y pulsar Comparar rutas.
+Pulsar Ejecutar 5 escenarios para mostrar la tabla de promedios.
+En el bloque 2, seleccionar hora y valor de k.
+Pulsar Evaluar modelos y 20 rutas para ver MAE, RMSE y comparación de rutas.
+Pulsar Comparar ruta por tiempo para visualizar las rutas temporales del origen y destino seleccionados.
+Archivos y publicación
+index.html: contiene la interfaz, estilos CSS, algoritmos, simulación y lógica JavaScript. No requiere instalar dependencias ni configurar un servidor.
+README.md: documentación del proyecto.
+Para publicar: subir ambos archivos a la raíz del repositorio y confirmar los cambios con un commit. En GitHub, entrar a Settings → Pages, seleccionar Deploy from a branch, elegir la rama principal (main) y la carpeta raíz (/root), y guardar. Si Pages ya está configurado, basta con subir el cambio y esperar el nuevo despliegue.
 
-## Métricas
-Distancia total (km), tramos, nodos expandidos y tiempo de ejecución (ms). La tabla se muestra en el prototipo. Los tiempos varían según navegador y equipo.
+Uso de IA generativa y contribución
+Se utilizó ChatGPT como apoyo para generar y revisar partes del código, la simulación, la interfaz y la documentación. El estudiante debe revisar, probar y comprender el código, y explicar durante la evaluación qué partes recibieron asistencia de IA y qué cambios realizó efectivamente. Registrar en GitHub commits reales de las modificaciones propias; no atribuir contribuciones que no se hayan realizado.
 
-## Cómo ejecutarlo
-1. Descarga o clona este repositorio.
-2. Abre `index.html` en un navegador moderno.
-3. Selecciona origen y destino y pulsa **Comparar rutas**.
-4. Pulsa **Ejecutar 5 escenarios** para obtener promedios comparativos.
-
-No requiere instalación de librerías ni servidor, porque está desarrollado con HTML, CSS y JavaScript puro.
-
-## Resultados de referencia
-En cinco escenarios de prueba, la simulación de referencia obtuvo:
-- Ruta fija: distancia media de 13.88 km.
-- BFS: distancia media de 11.73 km.
-- A*: distancia media de 9.57 km.
-
-Estos valores corresponden a la red y los cinco pares de prueba incluidos en el proyecto; al cambiar el escenario, los resultados se recalculan. El tiempo de ejecución se mide localmente en el navegador.
-
-## Uso de inteligencia artificial
-Se utilizó ChatGPT como apoyo para estructurar la documentación, revisar la lógica de los algoritmos y generar una primera versión del código. El código fue organizado y debe ser revisado y explicado por los integrantes antes de la exposición. El uso de IA se declara de acuerdo con la guía del curso.
-
-## Roles
-- Harol Renato Vargas Arenas (integrante único): desarrollo, pruebas, documentación y publicación del prototipo. Registrar los commits reales asociados a cada aporte.
-
-## Publicación
-El proyecto es estático y puede publicarse con GitHub Pages desde la rama `main`, carpeta `/root`. La URL pública se genera después de activar Pages en la configuración del repositorio.
+Limitaciones
+La red y los tiempos son sintéticos. El prototipo no consulta mapas, GPS ni tráfico en tiempo real y no debe utilizarse como sistema de navegación real.
